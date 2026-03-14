@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spireworks Network LLC | Premier Gaming Infrastructure</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-primary: #3b82f6;
+            --brand-dark: #0f172a;
+            --brand-accent: #60a5fa;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #020617;
+            color: #f8fafc;
+            scroll-behavior: smooth;
+        }
+        .font-heading {
+            font-family: 'Rajdhani', sans-serif;
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at center, rgba(59, 130, 246, 0.15) 0%, rgba(2, 6, 23, 1) 70%);
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            border-color: var(--brand-primary);
+            transform: translateY(-4px);
+        }
+        .nav-link {
+            transition: color 0.2s;
+            cursor: pointer;
+        }
+        .nav-link:hover {
+            color: var(--brand-primary);
+        }
+        .staff-card {
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.9));
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .staff-card:hover {
+            transform: scale(1.01);
+        }
+        .hidden-page {
+            display: none;
+        }
+        .bio-tag {
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #60a5fa;
+        }
+        .profile-img-container {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            flex-shrink: 0;
+        }
+        .profile-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 1rem;
+            border: 2px solid rgba(59, 130, 246, 0.5);
+        }
+        .profile-placeholder {
+            width: 100%;
+            height: 100%;
+            border-radius: 1rem;
+            background: #1e293b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed rgba(59, 130, 246, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-slate-950/80 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center gap-2 cursor-pointer" onclick="showPage('main')">
+                    <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center font-bold text-2xl font-heading">S</div>
+                    <span class="text-xl font-heading font-bold tracking-wider uppercase">Spireworks <span class="text-blue-500">Network</span></span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8 uppercase text-sm font-semibold tracking-widest">
+                        <a onclick="showPage('main')" class="nav-link">Home</a>
+                        <a onclick="showPage('main', '#servers')" class="nav-link">Servers</a>
+                        <a onclick="showPage('investment')" class="nav-link text-blue-400">Parent Group</a>
+                        <a onclick="showPage('main', '#staff')" class="nav-link">Meet The Team</a>
+                        <a href="https://discord.gg/F36gDxJ9UF" class="bg-blue-600 hover:bg-blue-700 px-5 py-2 rounded-full transition shadow-lg shadow-blue-900/20">Join Discord</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Page -->
+    <main id="main-page">
+        <!-- Hero Section -->
+        <header id="home" class="relative pt-32 pb-20 lg:pt-48 lg:pb-40 hero-gradient overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+                <div class="inline-block px-4 py-1.5 mb-6 text-sm font-semibold tracking-wider text-blue-400 uppercase bg-blue-400/10 border border-blue-400/20 rounded-full">
+                    Official Network Operations
+                </div>
+                <h1 class="text-5xl md:text-7xl font-extrabold font-heading mb-6 tracking-tight leading-tight">
+                    NEXT-GEN GAMING<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-500">INFRASTRUCTURE.</span>
+                </h1>
+                <p class="max-w-2xl mx-auto text-lg text-slate-400 mb-10 leading-relaxed">
+                    Spireworks Network LLC manages a premier ecosystem of game servers. Backed by institutional capital, we provide the ultimate uptime for growing communities.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <a href="#servers" class="px-8 py-4 bg-blue-600 hover:bg-blue-700 rounded-xl font-bold transition flex items-center justify-center">Browse Servers</a>
+                    <button onclick="showPage('investment')" class="px-8 py-4 bg-slate-800 hover:bg-slate-700 rounded-xl font-bold transition flex items-center justify-center">Parent Group Details</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Brief Investment Preview -->
+        <section class="py-12 bg-slate-900/30">
+            <div class="max-w-7xl mx-auto px-4 text-center">
+                <p class="text-slate-500 uppercase tracking-[0.2em] text-xs font-bold mb-4">Strategic Partners</p>
+                <div class="flex flex-wrap justify-center items-center gap-12 opacity-50 grayscale hover:grayscale-0 transition duration-500">
+                    <span class="text-2xl font-heading font-bold italic">SPIREWORKS LLC</span>
+                    <span class="text-2xl font-heading font-bold italic">S.L.C.</span>
+                    <span class="text-2xl font-heading font-bold italic">ROBLOX INVEST</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Detailed Staff Section: Meet the Team -->
+        <section id="staff" class="py-24 bg-slate-950 overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-heading font-bold mb-4 uppercase tracking-widest">Meet The <span class="text-blue-500">Team</span></h2>
+                    <p class="text-slate-400 max-w-2xl mx-auto">Ever wanted to know more about the visionaries behind the Spireworks ecosystem? From our lead developers to our strategic analysts, here are the stories of the people making it happen.</p>
+                </div>
+
+                <div class="grid grid-cols-1 gap-8">
+                <!-- Chief Executive Officer & Founder & Lead Developer -->
+                    <div class="staff-card p-8 md:p-10 rounded-3xl border border-white/10 relative overflow-hidden flex flex-col md:flex-row gap-8">
+                        <div class="md:w-1/4 flex flex-col items-center md:items-start text-center md:text-left">
+                            <div class="profile-img-container mb-4 shadow-xl">
+                                <!-- Image from your Imgur link -->
+                                <img src="https://imgur.com/wxKVEy0.png" 
+                                     alt="Chief Executive Officer & Founder & Lead Developer" 
+                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                                <div class="profile-placeholder" style="display:none">S</div>
+                            </div>
+                            <h3 class="text-xl font-bold font-heading">Chief Executive Officer /h3>
+                            <div class="flex flex-wrap justify-center md:justify-start gap-2 mt-2">
+                                <span class="bio-tag">Chief Executive Officer</span>
+                                <span class="bio-tag">Founder</span>
+                                <span class="bio-tag">Lead Developer</span>
+                            </div>
+                        </div>
+                        <div class="md:w-3/4">
+                            <h4 class="text-blue-400 font-bold uppercase text-xs tracking-widest mb-2 border-l-2 border-blue-500 pl-3">The Origin</h4>
+                            <p class="text-slate-300 text-sm leading-relaxed mb-4 italic">
+                                "Spireworks wasn't built overnight. It started with my own experience as a Roblox developer, where I spent more money than I could count trying to bring my ideas to life. I founded Spireworks LLC with a clear mission: to help other developers find the financial stability and resources they need to achieve their goals, just like I did. We’ve reached some incredible milestones since those early days. While our roots are in the Roblox space, we have expanded our reach to support hosting providers and small gaming communities, providing them with the high-performance servers and infrastructure they need to thrive. One of our most exciting current chapters is the development of our SCP Unity project. This project is moving forward with the full approval of Mr. Viper. Despite the false rumors and misinformation that led to him being pushed out of the SCPF community, we are proud to stand by the truth and use our development resources to bring this vision to life."
+                            </p>
+                            <p class="text-slate-400 text-sm leading-relaxed">
+                                Beyond the hardware and code, we are dedicated to helping developers find the right talent to grow their teams. We are gamers at heart and, despite the occasional challenges that come with running a network, we remain committed to our partnerships with various communities and hosting providers. Our goal is simple: to ensure everyone can enjoy gaming without the technical hurdles.
+
+To back this mission, I personally oversee the IT Department and Administration of our dedicated hardware. By managing our infrastructure directly, I ensure that every server under the Spireworks brand maintains 99.9% uptime and utilizes state-of-the-art security to protect our partners and their players. CEO&Founder
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Investment Liaison Story -->
+                    <div class="staff-card p-8 md:p-10 rounded-3xl border border-white/10 relative overflow-hidden flex flex-col md:flex-row gap-8">
+                        <div class="md:w-1/4 flex flex-col items-center md:items-start text-center md:text-left">
+                            <div class="profile-img-container mb-4">
+                                <!-- Image from your Imgur link -->
+                                <img src="https://imgur.com/5yj38YL.jpg"
+                                     alt="Parent Liaison" 
+                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                                <div class="profile-placeholder" style="display:none">
+                                    <svg class="w-12 h-12 text-indigo-500/50" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                                </div>
+                                <!-- <img src="YOUR_IMAGE_URL_HERE" alt="Parent Liaison"> -->
+                            </div>
+                            <h3 class="text-xl font-bold font-heading">Parent Liaison</h3>
+                            <div class="flex flex-wrap justify-center md:justify-start gap-2 mt-2">
+                                <span class="bio-tag">Finance</span>
+                                <span class="bio-tag">Strategy</span>
+                            </div>
+                        </div>
+                        <div class="md:w-3/4">
+                            <h4 class="text-indigo-400 font-bold uppercase text-xs tracking-widest mb-2 border-l-2 border-indigo-500 pl-3">Strategic Vision</h4>
+                            <p class="text-slate-300 text-sm leading-relaxed mb-4 italic">
+                                "I joined Spireworks LLC to manage the high level capital deployment that fueled projects like the $500k Mr. Viper SCPF development. My goal is to ensure that community owners never have to worry about the 'bill' we provide the backing so they can provide the fun."
+                            </p>
+                            <p class="text-slate-400 text-sm leading-relaxed">
+                                My focus is currently on our transition into the Unturned and GMod spaces, scouting for high potential communities like SLC to bring into our institutional ecosystem.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Community / Operations Story -->
+                    <div class="staff-card p-8 md:p-10 rounded-3xl border border-white/10 relative overflow-hidden flex flex-col md:flex-row gap-8">
+                        <div class="md:w-1/4 flex flex-col items-center md:items-start text-center md:text-left">
+                            <div class="profile-img-container mb-4">
+                                <!-- Image from your Imgur link -->
+                                <img src="https://imgur.com/7T2CbDc.jpg"
+                                     alt="Operations Staff" 
+                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                                <div class="profile-placeholder" style="display:none">
+                                    <svg class="w-12 h-12 text-slate-500/50" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                                </div>
+                            </div>
+                            <h3 class="text-xl font-bold font-heading">Operations Staff</h3>
+                            <div class="flex flex-wrap justify-center md:justify-start gap-2 mt-2">
+                                <span class="bio-tag">Support</span>
+                                <span class="bio-tag">Adminstration</span>
+                                <span class="bio-tag">Staff</span>
+                                <span class="bio-tag">Moderation</span>
+                                <span class="bio-tag">Information & Technology</span>
+                            </div>
+                        </div>
+                        <div class="md:w-3/4">
+                            <h4 class="text-slate-400 font-bold uppercase text-xs tracking-widest mb-2 border-l-2 border-slate-500 pl-3">Community First</h4>
+                            <p class="text-slate-300 text-sm leading-relaxed mb-4 italic">
+                                "Over the years, our team has spent countless hours working in community management, moderation, and server operations. Through that experience, we have witnessed many promising communities collapse—not because of a lack of passion, but because of poor moderation, disorganization, or a lack of resources to support the players who made those communities special. Those lessons shaped how we operate today. Following the shutdown of the Mr. Viper SCPF community and the challenges that came with it, our team took the time to reflect on what worked, what failed, and what the community truly needed moving forward. That period was difficult for many members who had invested their time, creativity, and dedication into the project. However, it also gave us the opportunity to rebuild with stronger systems, clearer standards, and a renewed commitment to protecting the communities we support. At Spireworks, our mission is simple: maintain a stable, fair, and well-moderated environment across all publishing partners and projects we support. Our staff works collectively to ensure moderation standards are upheld, resources are properly managed, and communities have the structure they need to thrive rather than fall apart. If you're a player here, know that behind the scenes there is a team working to make sure your experience remains fair, transparent, and free from toxicity. Our goal is not just to run servers but to build communities that last."
+                            </p>
+                            <p class="text-slate-400 text-sm leading-relaxed">
+                                Our support operations run through a 24/7 ticketing system, allowing our staff to respond to issues, technical requests, and community concerns at any time. Our support team works directly alongside the Singularity Labs Corporation (SLC) leadership and development teams to ensure their transition to our infrastructure and hardware was handled smoothly and without disruption. From backend systems to community support, our goal has been to make sure SLC’s operations remain stable, secure, and fully supported. By maintaining close coordination between our technical staff and the SLC team, we are able to resolve issues quickly, maintain server performance, and ensure the community continues to have a reliable environment to play and collaborate in. Our responsibility extends beyond simply hosting services—we work to ensure that every community we partner with, including SLC, has the resources, technical support, and operational stability needed to continue growing.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                    <!-- Community / Board of Directors Story -->
+                    <div class="staff-card p-8 md:p-10 rounded-3xl border border-white/10 relative overflow-hidden flex flex-col md:flex-row gap-8">
+                        <div class="md:w-1/4 flex flex-col items-center md:items-start text-center md:text-left">
+                            <div class="profile-img-container mb-4">
+                                <!-- Image from your Imgur link -->
+                                <img src="https://imgur.com/H0pon5x.jpg"
+                                     alt="Board of Directors" 
+                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                                <div class="profile-placeholder" style="display:none">
+                                    <svg class="w-12 h-12 text-slate-500/50" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                                </div>
+                            </div>
+                            <h3 class="text-xl font-bold font-heading">Board of Directors</h3>
+                            <div class="flex flex-wrap justify-center md:justify-start gap-2 mt-2">
+                                <span class="bio-tag">BOD</span>
+                                <span class="bio-tag">Board of Directors</span>
+                            </div>
+                        </div>
+                        <div class="md:w-3/4">
+                            <h4 class="text-slate-400 font-bold uppercase text-xs tracking-widest mb-2 border-l-2 border-slate-500 pl-3">Company Overview</h4>
+                            <p class="text-slate-300 text-sm leading-relaxed mb-4 italic">
+                                "
+The Board of Directors recognizes that successful online communities require more than passion and creativity they require structure, accountability, and sustainable operational support. Through years of oversight across community management, moderation systems, and server infrastructure, the Board has observed that many otherwise promising projects ultimately fail due to insufficient governance, inconsistent moderation standards, or limited access to the resources required to support a growing player base. These observations have informed the standards and oversight principles we apply today. In the period following the closure of the Mr. Viper SCPF community, the Board conducted an internal review to better understand the operational challenges and structural gaps that contributed to that outcome. While the project represented a significant investment of time and dedication from many community members and contributors, its conclusion also underscored the importance of stronger administrative frameworks and long-term sustainability planning. As a result of these findings, the Board directed the implementation of enhanced moderation policies, clearer governance procedures, and improved infrastructure support for all affiliated projects. These measures were designed to ensure that future communities would be supported by stable systems, consistent oversight, and the resources necessary for long term success. At Spireworks, the Board’s mandate is to ensure that all supported communities operate within a stable, fair, and responsibly moderated environment. Leadership and operational teams work under these directives to maintain platform integrity, enforce community standards, and provide reliable infrastructure for the projects we support. Our objective is not simply to operate servers or platforms, but to ensure that the communities built on them have the structure and support required to remain stable, fair, and sustainable for the long term.
+                            </p>
+                            <p class="text-slate-400 text-sm leading-relaxed">
+                                The Board of Directors has established operational standards to ensure that all supported communities receive consistent and reliable technical support. As part of these standards, our infrastructure and support systems operate through a 24/7 ticketing and response framework, enabling staff to address technical issues, operational requests, and community concerns in a timely and organized manner. During the integration of Singularity Labs Corporation (SLC) into our infrastructure environment, the Board oversaw coordination between our technical operations teams and SLC’s leadership and development staff. This collaboration ensured that the transition to our hardware and backend systems was conducted in a controlled and stable manner, minimizing disruption to ongoing operations and community activity. Beyond infrastructure deployment, our operational teams continue to maintain active coordination with SLC personnel to monitor system performance, address technical issues, and ensure that platform resources remain secure and reliable. Maintaining this level of coordination allows issues to be resolved efficiently while preserving the stability of the environment that the community relies upon. The Board considers technical support and operational reliability to be fundamental responsibilities. Our role extends beyond simply providing hosting services; we are committed to ensuring that every partner community including SLC has access to the infrastructure, technical support, and operational stability required for sustainable growth and long-term success.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Servers Section -->
+        <section id="servers" class="py-24 bg-slate-900/20">
+            <div class="max-w-7xl mx-auto px-4">
+                <h2 class="text-3xl font-heading font-bold mb-12 uppercase tracking-wider text-center">Active <span class="text-blue-500">Game Hubs</span></h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="glass-card p-8 rounded-2xl border-t-4 border-t-blue-500">
+                        <h3 class="text-2xl font-bold mb-4">Unturned</h3>
+                        <p class="text-slate-400 text-sm mb-6">Home to SLC and our proprietary survival mods. Low latency, high performance.</p>
+                        <div class="text-xs font-bold text-blue-400 tracking-widest uppercase">Spireworks Network LLC Hardware</div>
+                    </div>
+                    <div class="glass-card p-8 rounded-2xl border-t-4 border-t-indigo-500">
+                        <h3 class="text-2xl font-bold mb-4">Garry's Mod</h3>
+                        <p class="text-slate-400 text-sm mb-6">Optimized for heavy modding. Hosts various SCP and DarkRP experiences.</p>
+                        <div class="text-xs font-bold text-indigo-400 tracking-widest uppercase">Spireworks Network LLC Hardware</div>
+                    </div>
+                    <div class="glass-card p-8 rounded-2xl border-t-4 border-t-orange-500">
+                        <h3 class="text-2xl font-bold mb-4">Minecraft</h3>
+                        <p class="text-slate-400 text-sm mb-6">Dedicated SMP and competitive hub running on custom high-freq CPU clusters.</p>
+                        <div class="text-xs font-bold text-orange-400 tracking-widest uppercase">Spireworks Network LLC Hardware</div>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Dedicated Investment Group Page -->
+    <main id="investment-page" class="hidden-page pt-32 pb-24">
+        <div class="max-w-5xl mx-auto px-4">
+            <div class="mb-12">
+                <button onclick="showPage('main')" class="text-blue-400 flex items-center gap-2 hover:text-blue-300 transition mb-6">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                    Back to Network Ops
+                </button>
+                <h1 class="text-5xl font-heading font-bold mb-4">Spireworks <span class="text-blue-500">LLC</span></h1>
+                <p class="text-xl text-slate-400">The Roblox Parent Investment Group & Strategic Capital Firm.</p>
+            </div>
+
+            <!-- Investment History -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+                <div class="glass-card p-10 rounded-3xl bg-blue-600/5 border-blue-500/20">
+                    <div class="text-blue-500 text-4xl font-bold mb-2">$500,000+</div>
+                    <div class="text-sm font-bold uppercase tracking-widest text-slate-500 mb-6">Capital Deployed</div>
+                    <h3 class="text-2xl font-bold mb-4">Mr. Viper SCPF Legacy</h3>
+                    <p class="text-slate-400 leading-relaxed mb-4">
+                        Spireworks LLC served as the primary financial backbone for Mr. Viper's SCPF. Throughout its development cycle, we invested half a million dollars into custom assets, engineering, and hardware infrastructure.
+                    </p>
+                    <p class="text-slate-500 text-sm italic">Following the shutdown of Mr. Viper's SCPF, our portfolio pivoted toward broader ecosystem support.</p>
+                </div>
+
+                <div class="glass-card p-10 rounded-3xl bg-indigo-600/5 border-indigo-500/20">
+                    <div class="w-12 h-12 bg-indigo-600/20 rounded flex items-center justify-center text-indigo-400 mb-6 font-bold">SLC</div>
+                    <h3 class="text-2xl font-bold mb-4">Singularity Laboratories</h3>
+                    <p class="text-slate-400 leading-relaxed mb-4">
+                        We are the official infrastructure provider for SLC (Singularity Laboratories Corporation). We provided the capital during their Roblox operations and now provide the hardware and software for their <strong>Unturned</strong> expansion.
+                    </p>
+                    <ul class="text-sm text-slate-400 space-y-2">
+                        <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 bg-indigo-500 rounded-full"></div> Full Hardware Provisioning</li>
+                        <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 bg-indigo-500 rounded-full"></div> Custom Software & Mod Tooling</li>
+                        <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 bg-indigo-500 rounded-full"></div> Strategic Operations Consulting</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Corporate Mandate -->
+            <div class="p-10 bg-slate-900/50 rounded-3xl border border-white/5">
+                <h2 class="text-3xl font-heading font-bold mb-8 uppercase text-center">Corporate <span class="text-blue-500">Mandate</span></h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                    <div class="text-center">
+                        <div class="text-blue-400 font-bold text-xl mb-2">Acquire</div>
+                        <p class="text-slate-500 text-sm">Identifying high-potential communities and acquiring the assets to ensure longevity.</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-blue-400 font-bold text-xl mb-2">Empower</div>
+                        <p class="text-slate-500 text-sm">Providing dedicated server hardware and proprietary software at zero cost to our partners.</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-blue-400 font-bold text-xl mb-2">Sustain</div>
+                        <p class="text-slate-500 text-sm">Ensuring that community shutdowns are a thing of the past through strategic financial reserves.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 py-12 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-slate-600 text-sm mb-4">
+                <strong>Spireworks Network LLC</strong> is the operations arm of <strong>Spireworks LLC</strong>.
+            </p>
+            <div class="flex justify-center gap-8 text-xs text-slate-500 uppercase tracking-widest font-bold">
+                <a onclick="showPage('main')" class="hover:text-blue-400 cursor-pointer">Network Home</a>
+                <a onclick="showPage('investment')" class="hover:text-blue-400 cursor-pointer">Investment Group</a>
+                <a href="https://discord.gg/F36gDxJ9UF" class="hover:text-blue-400">Discord</a>
+            </div>
+            <p class="mt-8 text-slate-800 text-[10px]">© 2019 Spireworks LLC. All community investments are private equity ventures.</p>
+        </div>
+    </footer>
+
+    <script>
+        function showPage(pageId, anchor) {
+            const mainPage = document.getElementById('main-page');
+            const investPage = document.getElementById('investment-page');
+            
+            if (pageId === 'main') {
+                mainPage.classList.remove('hidden-page');
+                investPage.classList.add('hidden-page');
+                if (anchor) {
+                    setTimeout(() => {
+                        const target = document.querySelector(anchor);
+                        if (target) {
+                            window.scrollTo({
+                                top: target.offsetTop - 100,
+                                behavior: "smooth"
+                            });
+                        }
+                    }, 50);
+                } else {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            } else if (pageId === 'investment') {
+                mainPage.classList.add('hidden-page');
+                investPage.classList.remove('hidden-page');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+    </script>
+</body>
+</html>
